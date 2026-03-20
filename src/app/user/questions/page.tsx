@@ -4,7 +4,7 @@ import { useSkillStackStore } from "@/hooks/use-skillstack-store";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Search, Link as LinkIcon, ExternalLink, Filter, CheckCircle2 } from "lucide-react";
+import { Search, ExternalLink, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ export default function UserQuestions() {
 
   const topics = useMemo(() => {
     const t = new Set(questions.map(q => q.topic));
-    return Array.from(t);
+    return Array.from(t).sort();
   }, [questions]);
 
   const filteredQuestions = useMemo(() => {
@@ -34,8 +34,8 @@ export default function UserQuestions() {
     <div className="space-y-8 animate-in fade-in duration-500 pb-20">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-headline font-bold tracking-tight text-slate-900">Learning Tracks</h1>
-          <p className="text-muted-foreground mt-1">Practice topic-wise curated questions to master your craft.</p>
+          <h1 className="text-3xl font-headline font-bold tracking-tight text-slate-900">Curated Learning Tracks</h1>
+          <p className="text-muted-foreground mt-1">Master coding patterns step-by-step through our structured curriculum.</p>
         </div>
         <div className="flex items-center gap-3 bg-white p-2 rounded-xl border shadow-sm px-4">
           <div className="flex flex-col">
@@ -53,17 +53,17 @@ export default function UserQuestions() {
           <Input 
             value={search} 
             onChange={(e) => setSearch(e.target.value)} 
-            placeholder="Search problems, topics, or patterns..." 
+            placeholder="Search problems or patterns (e.g. 'Warmup', 'Two Pointers')..." 
             className="pl-10 h-12 bg-white/50 backdrop-blur-sm shadow-sm"
           />
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
+        <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide max-w-md">
           <Badge 
             variant={activeTopic === null ? "default" : "outline"} 
-            className={cn("cursor-pointer px-4 h-12 rounded-lg text-sm font-semibold", activeTopic === null ? "bg-primary" : "bg-white")}
+            className={cn("cursor-pointer px-4 h-12 rounded-lg text-sm font-semibold whitespace-nowrap", activeTopic === null ? "bg-primary" : "bg-white")}
             onClick={() => setActiveTopic(null)}
           >
-            All Topics
+            All Tracks
           </Badge>
           {topics.map(t => (
             <Badge 
@@ -120,15 +120,17 @@ export default function UserQuestions() {
                       {q.text}
                     </h3>
                     <div className="mt-4 flex items-center gap-4">
-                      {q.link && (
+                      {q.link ? (
                         <a 
                           href={q.link} 
                           target="_blank" 
                           rel="noopener noreferrer" 
                           className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-accent transition-colors group/link"
                         >
-                          Solve on external platform <ExternalLink className="w-3 h-3 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" />
+                          External Practice <ExternalLink className="w-3 h-3 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" />
                         </a>
+                      ) : (
+                        <span className="text-xs text-muted-foreground italic">Resource coming soon</span>
                       )}
                     </div>
                   </div>
