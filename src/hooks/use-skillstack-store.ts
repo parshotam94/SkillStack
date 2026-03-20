@@ -336,10 +336,10 @@ const DEFAULT_STATE: StoreState = {
     { id: "29-1", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Topological Sort (medium)", link: "" },
     { id: "29-2", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Tasks Scheduling (medium)", link: "https://leetcode.com/problems/course-schedule/" },
     { id: "29-3", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Tasks Scheduling Order (medium)", link: "https://leetcode.com/problems/course-schedule-ii/" },
-    { id: "29-4", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "All Tasks Scheduling Orders (hard)", link: "" },
-    { id: "29-5", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Alien Dictionary (hard)", link: "" },
-    { id: "29-6", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Problem Challenge 1: Reconstructing a Sequence (hard)", link: "" },
-    { id: "29-7", topic: "29. Pattern: Topological Sort (Graph)", pattern: "Graph", text: "Problem Challenge 2: Minimum Height Trees (hard)", link: "https://leetcode.com/problems/minimum-height-trees/" },
+    { id: "29-4", topic: "29. Topological Sort (Graph)", pattern: "Graph", text: "All Tasks Scheduling Orders (hard)", link: "" },
+    { id: "29-5", topic: "29. Topological Sort (Graph)", pattern: "Graph", text: "Alien Dictionary (hard)", link: "" },
+    { id: "29-6", topic: "29. Topological Sort (Graph)", pattern: "Graph", text: "Problem Challenge 1: Reconstructing a Sequence (hard)", link: "" },
+    { id: "29-7", topic: "29. Topological Sort (Graph)", pattern: "Graph", text: "Problem Challenge 2: Minimum Height Trees (hard)", link: "https://leetcode.com/problems/minimum-height-trees/" },
 
     // 30. Union Find
     { id: "30-0", topic: "30. Pattern: Union Find", pattern: "Union Find", text: "Introduction", link: "" },
@@ -490,6 +490,13 @@ export function useSkillStackStore() {
     setState((prev) => ({ ...prev, questions: [...prev.questions, newQ] }));
   };
 
+  const updateQuestion = (id: string, updates: Partial<Omit<Question, "id">>) => {
+    setState((prev) => ({
+      ...prev,
+      questions: prev.questions.map((q) => (q.id === id ? { ...q, ...updates } : q)),
+    }));
+  };
+
   const deleteQuestion = (id: string) => {
     setState((prev) => ({ ...prev, questions: prev.questions.filter(q => q.id !== id) }));
   };
@@ -513,6 +520,7 @@ export function useSkillStackStore() {
     addNote,
     deleteNote,
     addQuestion,
+    updateQuestion,
     deleteQuestion,
     toggleSolved,
     isLoaded,
