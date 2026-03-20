@@ -1,12 +1,12 @@
-
 "use client";
 
-import { useSkillStackStore } from "@/hooks/use-skillstack-store";
+import { useSkillStackStore, Question } from "@/hooks/use-skillstack-store";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Search, ExternalLink, CheckCircle2, ListChecks, Trophy, LayoutGrid, BarChart3 } from "lucide-react";
+import { Search, ExternalLink, CheckCircle2, ListChecks, Trophy, BarChart3, StickyNote, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
@@ -16,10 +16,21 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 export default function DSASheet() {
-  const { questions, solvedQuestions, toggleSolved, isLoaded } = useSkillStackStore();
+  const { questions, solvedQuestions, toggleSolved, problemNotes, setProblemNote, isLoaded } = useSkillStackStore();
   const [search, setSearch] = useState("");
+  const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
+  const [tempNote, setTempNote] = useState("");
 
   const topics = useMemo(() => {
     const t = new Set(questions.map(q => q.topic));
@@ -46,6 +57,19 @@ export default function DSASheet() {
     });
   }, [topics, questions, search]);
 
+  const handleOpenNote = (q: Question) => {
+    const existing = problemNotes.find(n => n.questionId === q.id);
+    setSelectedQuestion(q);
+    setTempNote(existing ? existing.content : "");
+  };
+
+  const handleSaveNote = () => {
+    if (selectedQuestion) {
+      setProblemNote(selectedQuestion.id, tempNote);
+      setSelectedQuestion(null);
+    }
+  };
+
   if (!isLoaded) return null;
 
   const totalProgress = questions.length > 0 ? (solvedQuestions.length / questions.length) * 100 : 0;
@@ -69,13 +93,13 @@ export default function DSASheet() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
             <h1 className="text-4xl font-headline font-bold tracking-tight">Master DSA Sheet</h1>
-            <p className="text-slate-400 max-w-md">The complete roadmap of 543 lessons, meticulously organized for your technical excellence.</p>
+            <p className="text-slate-400 max-w-md">Your personalized roadmap to mastering Data Structures and Algorithms with embedded study notes.</p>
           </div>
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 min-w-[300px] border border-white/10">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-yellow-400" />
-                <span className="font-bold">Total Curriculum Progress</span>
+                <span className="font-bold">Overall Progress</span>
               </div>
               <span className="text-2xl font-black text-primary-foreground">{Math.round(totalProgress)}%</span>
             </div>
@@ -95,7 +119,7 @@ export default function DSASheet() {
             <Input 
               value={search} 
               onChange={(e) => setSearch(e.target.value)} 
-              placeholder="Filter by chapter, pattern, or problem name..." 
+              placeholder="Search problems, topics or patterns..." 
               className="pl-10 h-12 bg-white shadow-sm border-none ring-1 ring-slate-200 focus-visible:ring-primary"
             />
           </div>
@@ -166,12 +190,13 @@ export default function DSASheet() {
                         <th className="px-8 py-4 text-left">Problem Title</th>
                         <th className="px-8 py-4 text-left w-36">Difficulty</th>
                         <th className="px-8 py-4 text-left w-48">Pattern</th>
-                        <th className="px-8 py-4 text-right w-28">Action</th>
+                        <th className="px-8 py-4 text-right w-36">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y">
                       {topicQuestions.map((q) => {
                         const isSolved = solvedQuestions.includes(q.id);
+                        const hasNote = problemNotes.some(n => n.questionId === q.id);
                         return (
                           <tr 
                             key={q.id} 
@@ -188,12 +213,19 @@ export default function DSASheet() {
                               />
                             </td>
                             <td className="px-8 py-5">
-                              <span className={cn(
-                                "font-bold text-base transition-all",
-                                isSolved ? "text-slate-400 line-through decoration-slate-300 decoration-2" : "text-slate-800"
-                              )}>
-                                {cleanQuestionText(q.text)}
-                              </span>
+                              <div className="flex items-center gap-2">
+                                <span className={cn(
+                                  "font-bold text-base transition-all",
+                                  isSolved ? "text-slate-400 line-through decoration-slate-300 decoration-2" : "text-slate-800"
+                                )}>
+                                  {cleanQuestionText(q.text)}
+                                </span>
+                                {hasNote && (
+                                  <Badge className="bg-accent/10 text-accent border-none text-[8px] h-4 font-black px-1.5 uppercase tracking-tighter">
+                                    Saved Note
+                                  </Badge>
+                                )}
+                              </div>
                             </td>
                             <td className="px-8 py-5">
                               <Badge variant="outline" className={cn("font-bold capitalize px-3 h-7", getDifficultyColor(q.text))}>
@@ -205,7 +237,18 @@ export default function DSASheet() {
                                 {q.pattern || topic.replace(/^\d+\.\s*/, "")}
                               </span>
                             </td>
-                            <td className="px-8 py-5 text-right">
+                            <td className="px-8 py-5 text-right flex items-center justify-end gap-2">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => handleOpenNote(q)}
+                                className={cn(
+                                  "w-10 h-10 rounded-xl transition-all shadow-sm",
+                                  hasNote ? "bg-accent text-white" : "bg-accent/5 text-accent hover:bg-accent/20"
+                                )}
+                              >
+                                <StickyNote className="w-4 h-4" />
+                              </Button>
                               {q.link ? (
                                 <a 
                                   href={q.link} 
@@ -216,7 +259,7 @@ export default function DSASheet() {
                                   <ExternalLink className="w-4 h-4" />
                                 </a>
                               ) : (
-                                <span className="text-[10px] italic text-muted-foreground font-medium">TBD</span>
+                                <span className="text-[10px] italic text-muted-foreground font-medium px-4">TBD</span>
                               )}
                             </td>
                           </tr>
@@ -230,6 +273,33 @@ export default function DSASheet() {
           );
         })}
       </Accordion>
+
+      {/* Note Editor Dialog */}
+      <Dialog open={!!selectedQuestion} onOpenChange={(open) => !open && setSelectedQuestion(null)}>
+        <DialogContent className="sm:max-w-[500px] border-none shadow-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-headline font-bold flex items-center gap-2">
+              <StickyNote className="w-6 h-6 text-accent" />
+              Problem Notes
+            </DialogTitle>
+            <DialogDescription className="text-slate-500 font-medium">
+              Save key insights for: <span className="text-slate-900 font-bold">{selectedQuestion ? cleanQuestionText(selectedQuestion.text) : ""}</span>
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <Textarea
+              value={tempNote}
+              onChange={(e) => setTempNote(e.target.value)}
+              placeholder="Edge cases, time complexity, or tricky steps..."
+              className="min-h-[200px] leading-relaxed font-mono text-sm bg-slate-50 border-slate-200"
+            />
+          </div>
+          <DialogFooter className="flex gap-2 sm:gap-0">
+            <Button variant="outline" onClick={() => setSelectedQuestion(null)} className="font-bold">Cancel</Button>
+            <Button onClick={handleSaveNote} className="bg-accent hover:bg-accent/90 font-bold px-8">Save Insights</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
