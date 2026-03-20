@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, ShieldCheck, Zap, Layers, Globe } from "lucide-react";
+import { ArrowRight, Code, ShieldCheck, Zap, Layers, Globe, BarChart3, CheckSquare } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function Home() {
@@ -18,11 +19,8 @@ export default function Home() {
             <span className="font-headline font-bold text-2xl tracking-tighter text-primary">SkillStack</span>
           </div>
           <div className="flex gap-4">
-            <Link href="/user">
-              <Button variant="ghost" className="font-medium">User Login</Button>
-            </Link>
-            <Link href="/admin">
-              <Button className="bg-primary hover:bg-primary/90 font-medium px-6 shadow-md">Admin Portal</Button>
+            <Link href="/dashboard">
+              <Button className="bg-primary hover:bg-primary/90 font-bold px-8 h-11 shadow-lg shadow-primary/20">Enter Dashboard</Button>
             </Link>
           </div>
         </div>
@@ -37,23 +35,23 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <Zap className="w-4 h-4" />
-              Empowering Tech Professionals
+              Unified Learning & Management
             </div>
             <h1 className="text-6xl md:text-7xl font-headline font-bold text-slate-900 mb-8 tracking-tight max-w-4xl mx-auto leading-[1.1]">
               Master Your Tech Stack with <span className="text-primary italic">Precision</span>.
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
-              The ultimate platform for curated learning paths, expert-led blogs, and topic-wise tracks to accelerate your technical career.
+              The ultimate unified platform for curated DSA tracks, expert technical blogs, and deep performance analysis.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/user">
-                <Button size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-primary/90 font-headline font-semibold shadow-xl shadow-primary/20 group">
-                  Explore Tracks <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              <Link href="/dashboard">
+                <Button size="lg" className="h-16 px-12 text-lg bg-primary hover:bg-primary/90 font-headline font-bold shadow-2xl shadow-primary/20 group">
+                  Start Mastery Journey <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <Link href="/admin">
-                <Button size="lg" variant="outline" className="h-14 px-10 text-lg border-2 font-headline font-semibold hover:bg-muted">
-                  Content Management
+              <Link href="/dashboard/sheet">
+                <Button size="lg" variant="outline" className="h-16 px-12 text-lg border-2 font-headline font-bold hover:bg-muted">
+                  View DSA Sheet
                 </Button>
               </Link>
             </div>
@@ -64,38 +62,38 @@ export default function Home() {
         <section className="py-20 bg-white/50">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8">
-              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-6">
+              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-8">
                 <CardContent className="p-0">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
-                    <Layers className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+                    <BarChart3 className="w-8 h-8" />
                   </div>
-                  <h3 className="font-headline font-bold text-xl mb-3">Topic-wise tracks</h3>
+                  <h3 className="font-headline font-bold text-2xl mb-3">Performance Hub</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Organized question sets grouped by topic and pattern to streamline your learning experience.
+                    Track your mastery with deep-dive visual analytics and topic-wise breakdown of your solving patterns.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-6">
+              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-8">
                 <CardContent className="p-0">
-                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-6">
-                    <Globe className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-6">
+                    <CheckSquare className="w-8 h-8" />
                   </div>
-                  <h3 className="font-headline font-bold text-xl mb-3">Expert Resources</h3>
+                  <h3 className="font-headline font-bold text-2xl mb-3">543+ Curated Lessons</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Access high-quality blogs, technical notes, and media curated by industry administrators.
+                    A comprehensive, sequentially ordered DSA roadmap covering every major pattern from Arrays to Graphs.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-6">
+              <Card className="border-none shadow-sm bg-background/50 backdrop-blur-sm p-8">
                 <CardContent className="p-0">
-                  <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-600 mb-6">
-                    <ShieldCheck className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center text-green-600 mb-6">
+                    <Layers className="w-8 h-8" />
                   </div>
-                  <h3 className="font-headline font-bold text-xl mb-3">Persistent Progress</h3>
+                  <h3 className="font-headline font-bold text-2xl mb-3">Unified Management</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Track your growth effortlessly. Your solved questions are saved securely even if you close the app.
+                    Manage blogs, technical notes, and the curriculum questions directly from one integrated dashboard.
                   </p>
                 </CardContent>
               </Card>
@@ -113,7 +111,7 @@ export default function Home() {
             <span className="font-headline font-bold tracking-tight">SkillStack</span>
           </div>
           <p className="text-sm text-muted-foreground">
-            © 2024 SkillStack. Built for the modern developer.
+            © 2024 SkillStack. Unified Mastery Platform.
           </p>
           <div className="flex gap-6 text-sm font-medium text-muted-foreground">
             <Link href="#" className="hover:text-primary transition-colors">Privacy</Link>
