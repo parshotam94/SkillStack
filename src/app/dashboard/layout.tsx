@@ -2,6 +2,7 @@
 "use client";
 
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
+import { OfflineStatus } from "@/components/layout/offline-status";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {children}
         </div>
       </main>
+      <OfflineStatus />
     </div>
   );
 }
