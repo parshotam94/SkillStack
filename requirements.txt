@@ -1,0 +1,27 @@
+# SkillStack Technical Requirements
+
+## Core Framework & Frontend
+- Next.js 15 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- Shadcn UI Components
+- Lucide React (Icon Library)
+- Recharts (Performance Visualization)
+
+## Backend & Persistence
+- Firebase Client SDK (v11)
+- Firebase Firestore (Cloud Database)
+- Firebase Authentication
+- Progressive Web App (PWA) capabilities
+
+## AI & Data Processing
+- Genkit (AI orchestration)
+- Google Gemini (LLM Models)
+- Zod (Schema & Validation)
+- React Hook Form
+
+## Additional Utilities
+- date-fns (Time formatting)
+- embla-carousel (UI transitions)
+- clsx & tailwind-merge (Styling utilities)
