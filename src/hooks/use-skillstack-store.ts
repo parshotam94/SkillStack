@@ -33,12 +33,29 @@ export type Question = {
   link: string;
 };
 
+export type Collection = {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+};
+
+export type CollectionNote = {
+  id: string;
+  collectionId: string;
+  title: string;
+  content: string;
+  createdAt: string;
+};
+
 export type StoreState = {
   blogs: Blog[];
   notes: Note[];
   questions: Question[];
   solvedQuestions: string[]; // Array of question IDs
   problemNotes: ProblemNote[];
+  collections: Collection[];
+  collectionNotes: CollectionNote[];
 };
 
 const DEFAULT_STATE: StoreState = {
@@ -84,6 +101,8 @@ const DEFAULT_STATE: StoreState = {
   ],
   solvedQuestions: [],
   problemNotes: [],
+  collections: [],
+  collectionNotes: [],
 };
 
 export function useSkillStackStore() {
@@ -96,10 +115,13 @@ export function useSkillStackStore() {
       try {
         const parsed = JSON.parse(saved);
         setState({
+          ...DEFAULT_STATE,
           ...parsed,
           blogs: DEFAULT_STATE.blogs, 
           questions: parsed.questions?.length > 0 ? parsed.questions : DEFAULT_STATE.questions,
           problemNotes: parsed.problemNotes || [],
+          collections: parsed.collections || [],
+          collectionNotes: parsed.collectionNotes || [],
         });
       } catch (e) {
         setState(DEFAULT_STATE);
@@ -211,6 +233,50 @@ export function useSkillStackStore() {
     });
   };
 
+  const addCollection = (collection: Omit<Collection, "id" | "createdAt">) => {
+    const newCollection: Collection = {
+      ...collection,
+      id: Math.random().toString(36).substr(2, 9),
+      createdAt: new Date().toISOString(),
+    };
+    setState((prev) => ({ ...prev, collections: [...prev.collections, newCollection] }));
+  };
+
+  const updateCollection = (id: string, updates: Partial<Omit<Collection, "id" | "createdAt">>) => {
+    setState((prev) => ({
+      ...prev,
+      collections: prev.collections.map((c) => (c.id === id ? { ...c, ...updates } : c)),
+    }));
+  };
+
+  const deleteCollection = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      collections: prev.collections.filter((c) => c.id !== id),
+      collectionNotes: prev.collectionNotes.filter((n) => n.collectionId !== id),
+    }));
+  };
+
+  const addCollectionNote = (note: Omit<CollectionNote, "id" | "createdAt">) => {
+    const newNote: CollectionNote = {
+      ...note,
+      id: Math.random().toString(36).substr(2, 9),
+      createdAt: new Date().toISOString(),
+    };
+    setState((prev) => ({ ...prev, collectionNotes: [...prev.collectionNotes, newNote] }));
+  };
+
+  const updateCollectionNote = (id: string, updates: Partial<Omit<CollectionNote, "id" | "createdAt">>) => {
+    setState((prev) => ({
+      ...prev,
+      collectionNotes: prev.collectionNotes.map((n) => (n.id === id ? { ...n, ...updates } : n)),
+    }));
+  };
+
+  const deleteCollectionNote = (id: string) => {
+    setState((prev) => ({ ...prev, collectionNotes: prev.collectionNotes.filter((n) => n.id !== id) }));
+  };
+
   return {
     ...state,
     addBlog,
@@ -224,6 +290,12 @@ export function useSkillStackStore() {
     setProblemNote,
     deleteProblemNote,
     toggleSolved,
+    addCollection,
+    updateCollection,
+    deleteCollection,
+    addCollectionNote,
+    updateCollectionNote,
+    deleteCollectionNote,
     isLoaded,
   };
 }

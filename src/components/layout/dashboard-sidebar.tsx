@@ -1,4 +1,3 @@
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -10,8 +9,7 @@ import {
   Settings, 
   LogOut, 
   Database,
-  BarChart3,
-  ChevronRight
+  FolderKanban,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,6 +24,7 @@ export function DashboardSidebar() {
   ];
 
   const managementLinks = [
+    { name: "Custom Collections", href: "/dashboard/collections", icon: FolderKanban },
     { name: "Manage Blogs", href: "/dashboard/blogs", icon: BookOpen },
     { name: "Manage Notes", href: "/dashboard/notes", icon: FileText },
     { name: "Design Questions", href: "/dashboard/questions", icon: Database },
