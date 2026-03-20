@@ -6,8 +6,6 @@ import {
   BookOpen, 
   FileText, 
   CheckSquare, 
-  Settings, 
-  LogOut, 
   Database,
   FolderKanban,
 } from "lucide-react";
@@ -89,17 +87,10 @@ export function DashboardSidebar() {
         </div>
       </div>
 
-      <div className="p-4 border-t space-y-1">
-        <Button variant="ghost" className="w-full justify-start gap-3 h-11 px-3 text-muted-foreground">
-          <Settings className="w-5 h-5" />
-          Settings
-        </Button>
-        <Link href="/">
-          <Button variant="ghost" className="w-full justify-start gap-3 h-11 px-3 text-destructive hover:text-destructive hover:bg-destructive/10">
-            <LogOut className="w-5 h-5" />
-            Sign Out
-          </Button>
-        </Link>
+      <div className="p-6 border-t">
+        <p className="text-[10px] text-muted-foreground font-medium text-center italic">
+          v1.2.0 • Offline Ready
+        </p>
       </div>
     </div>
   );
