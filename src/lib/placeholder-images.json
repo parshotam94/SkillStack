@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Tech workspace with laptop and notebook",
+      "imageUrl": "https://picsum.photos/seed/tech-1/1200/600",
+      "imageHint": "tech workspace"
+    },
+    {
+      "id": "blog-1",
+      "description": "Coding on a screen",
+      "imageUrl": "https://picsum.photos/seed/code-1/600/400",
+      "imageHint": "coding screen"
+    },
+    {
+      "id": "blog-2",
+      "description": "Abstract network connection",
+      "imageUrl": "https://picsum.photos/seed/network-1/600/400",
+      "imageHint": "network abstract"
+    }
+  ]
 }
